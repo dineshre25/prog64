@@ -14,14 +14,16 @@ pub struct Program {
 
 impl Program {
     pub fn from_u64(code: u64) -> Self {
-        return Self::inst: code.to_be_bytes();
+        Self {
+            inst: code.to_be_bytes(),
+        }
     }
 
     pub fn to_u64(&self) -> u64 {
         return u64::from_be_bytes(self.inst);
     }
 
-    pub fn random(rng: &mut PCGRng) -> Self {
+    pub fn new_random(rng: &mut PCGRng) -> Self {
         let hi = rng.next_u32() as u64;
         let lo = rng.next_u32() as u64;
         return Self::from_u64((hi << 32) | lo);
