@@ -44,7 +44,7 @@ impl Program {
         //jump with condition, 3 bits for jump and bit 4 to choose btw < / >
         if op == 0b11 {
             let jump_nb = (inst & 0b111) as usize;
-            let is_lt = (inst >> 3) & 0b1 == 1;
+            let is_lt = ((inst >> 3) & 0b1) == 1;
             let cond = if is_lt { reg[dst] < 0.0 } else { reg[dst] > 0.0 };
             return if cond { jump_nb } else { 0 };
         }
@@ -76,14 +76,22 @@ impl Program {
 
     pub fn execute_prog(&self, state: State) -> f32 {
         let mut reg = [0.0f32; 4];
-        let mut pc = 0;
-        let mut steps = 0;
-        while steps < MAX_STEPS {
+       
+        let mut pc = 0usize;
+        let mut steps = 0usize;
+
+        while steps < MAX_STEPS && pc < self.inst.len() {
             steps += 1;
             let jump = Self::execute_inst(self.inst[pc], &mut reg, state);
-            pc = (pc + 1 + jump) % self.inst.len();
+
+            if jump > 0 {
+                pc = (pc + jump + 1) % self.inst.len();
+            } else {
+                pc += 1;
+            }
         }
-        return reg[0]
+
+        return reg[0];
     }
 
     pub fn mutate(&self, rng: &mut PCGRng, bit_flip_prob: f64) -> Self {
