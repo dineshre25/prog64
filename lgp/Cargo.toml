@@ -8,3 +8,4 @@ env = { path = "../env"}
 rand = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+eframe = "0.31"

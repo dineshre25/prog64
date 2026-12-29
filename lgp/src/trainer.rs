@@ -26,7 +26,7 @@ struct SaveFile {
     programs: Vec<ProgramRecord>,
 }
 
-const N: usize = 10;// Nb of programs in a batch
+const N: usize = 100;// Nb of programs in a batch
 
 pub struct Trainer {
     pub sparse_prob: f32,
