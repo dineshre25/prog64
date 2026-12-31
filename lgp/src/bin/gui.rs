@@ -46,7 +46,7 @@ impl CartPoleApp {
     fn new() -> Self {
         let (best_prog, best_score, load_status) = Self::load_from_file("out.json");
 
-        let mut rng = PCGRng::seed(42);
+        let mut rng = PCGRng::seed(rand::random());
         let mut env = CartPole::default();
         let state = env.reset(&mut rng);
 
@@ -119,15 +119,13 @@ impl CartPoleApp {
 
     fn step_sim(&mut self) {
         if self.done {
-            self.reset_episode();
             return;
         }
         let action = self.best_prog.execute_prog(self.state);
-        let (next_state, reward, done) = self.env.step(action, &mut self.rng);
+        let (next_state, reward, _done) = self.env.step(action, &mut self.rng);
         self.state = next_state;
         self.last_action = action;
         self.episode_reward += reward;
-        self.done = done;
     }
 }
 

@@ -40,7 +40,7 @@ impl TrainGuiApp {
         trainer.launch();
         let (best_prog, best_score) = Self::find_best(&trainer);
 
-        let mut rng = PCGRng::seed(42);
+        let mut rng = PCGRng::seed(rand::random());
         let mut env = CartPole::default();
         let state = env.reset(&mut rng);
 

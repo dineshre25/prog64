@@ -31,18 +31,19 @@ const N: usize = POPULATION_SIZE; // Nb of programs in a batch
 
 pub struct Trainer {
     pub sparse_prob: f32,
-    pub programs_scores: [(Program, Score); N] //Array of tuples (programs, scores)
-    // rng: 
+    pub programs_scores: [(Program, Score); N], //Array of tuples (programs, scores)
+    rng: PCGRng,
 }
 
 
 impl Trainer {
     // Constructor
     pub fn new() -> Self {
-        let mut rng = PCGRng::seed(0);
+        let mut rng = PCGRng::seed(rand::random());
         Self {
             sparse_prob: SPARSE_PROB,
             programs_scores: std::array::from_fn(|_| (Program::new_random(&mut rng), 0.0)),
+            rng,
         }
     }
     
@@ -74,11 +75,10 @@ impl Trainer {
         // Elimine la proportion des plus faible scores par des copies mutées des meilleurs (meme proportion sparse_prob des premiers)
         // [ 00 00 | 01 02 04 | 05 06 ] -> [ 06' 05' | 01 02 04 | 05 06 ]
         let m=(self.sparse_prob * N as f32) as usize; // nb of programs that need to be eliminated
-        let mut rng = PCGRng::seed(1);
         for i in 0..m{
             // clone/copy the best program from the end, then mutate it
             let best = self.programs_scores[N - 1 - i].0.clone();
-            self.programs_scores[i].0 = best.mutate(&mut rng, MUTATION_RATE);
+            self.programs_scores[i].0 = best.mutate(&mut self.rng, MUTATION_RATE);
             self.programs_scores[i].1 = 0.0;// Reset the score
         }
     }
