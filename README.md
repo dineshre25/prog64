@@ -12,7 +12,7 @@
 Train the LGP agent and save the final population to `out.json`:
 
 ```powershell
-cargo run
+cargo run --bin prog64
 ```
 
 ## GUI Visualizers
