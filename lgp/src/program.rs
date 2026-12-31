@@ -1,4 +1,5 @@
 
+use crate::config::MAX_STEPS;
 use env::{State, pcgrng::PCGRng};
 use rand::Rng;
 use rand::RngExt;
@@ -6,8 +7,6 @@ use rand::RngExt;
 // Alias Instruction
 pub type InstructionSize = u8;
 
-//Max loop
-const MAX_STEPS: usize = 64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Program {

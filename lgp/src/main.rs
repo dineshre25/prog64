@@ -1,4 +1,5 @@
 //use env::{cartpole::CartPole, Environment, pcgrng::PCGRng};
+mod config;
 mod program;
 mod trainer;
 
@@ -28,6 +29,6 @@ fn main() {
 
 fn main() {
     let mut trainer = Trainer::new();
-    trainer.learn(100);
+    trainer.learn(config::NB_GENERATIONS);
     trainer.save_to_file("out.json").unwrap();
 }

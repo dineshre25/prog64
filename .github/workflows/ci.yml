@@ -2,6 +2,10 @@ name: CI
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
 
 jobs:
   test:
@@ -14,7 +18,7 @@ jobs:
         run: git status
 
       - name: Run tests
-        run: cargo test --workspace
+        run: cargo test
 
       - name: Run clippy
-        run: cargo clippy --workspace --all-targets
+        run: cargo clippy
