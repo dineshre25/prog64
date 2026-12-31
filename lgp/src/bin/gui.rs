@@ -30,6 +30,7 @@ struct CartPoleApp {
     best_prog: Program,
     best_score: f32,
     load_status: String,
+    hex_input: String,
 
     env: CartPole,
     rng: PCGRng,
@@ -45,6 +46,7 @@ struct CartPoleApp {
 impl CartPoleApp {
     fn new() -> Self {
         let (best_prog, best_score, load_status) = Self::load_from_file("out.json");
+        let hex_input = format!("{:#018X}", best_prog.to_u64());
 
         let mut rng = PCGRng::seed(rand::random());
         let mut env = CartPole::default();
@@ -54,6 +56,7 @@ impl CartPoleApp {
             best_prog,
             best_score,
             load_status,
+            hex_input,
             env,
             rng,
             state,
@@ -107,7 +110,27 @@ impl CartPoleApp {
         self.best_prog = prog;
         self.best_score = score;
         self.load_status = status;
+        self.hex_input = format!("{:#018X}", prog.to_u64());
         self.reset_episode();
+    }
+
+    fn load_from_hex(&mut self) {
+        let trimmed = self.hex_input.trim();
+        let hex = trimmed
+            .strip_prefix("0x")
+            .or_else(|| trimmed.strip_prefix("0X"))
+            .unwrap_or(trimmed);
+        match u64::from_str_radix(hex, 16) {
+            Ok(code) => {
+                self.best_prog = Program::from_u64(code);
+                self.best_score = 0.0;
+                self.load_status = format!("Loaded custom program {:#018X}", code);
+                self.reset_episode();
+            }
+            Err(_) => {
+                self.load_status = "Invalid hex u64 (expected e.g. 0x33975A29F874390C)".to_string();
+            }
+        }
     }
 
     fn reset_episode(&mut self) {
@@ -160,6 +183,15 @@ impl eframe::App for CartPoleApp {
                     }
                     if ui.button("Reload out.json").clicked() {
                         self.reload_model();
+                    }
+                });
+
+                ui.add_space(4.0);
+                ui.horizontal(|ui| {
+                    let resp = ui.text_edit_singleline(&mut self.hex_input);
+                    let enter = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                    if ui.button("Load Hex").clicked() || enter {
+                        self.load_from_hex();
                     }
                 });
 

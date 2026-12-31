@@ -1,5 +1,5 @@
 /// Number of training generations.
-pub const NB_GENERATIONS: u32 = 100;
+pub const NB_GENERATIONS: u32 = 10000;
 
 /// Number of programs in the population.
 pub const POPULATION_SIZE: usize = 100;

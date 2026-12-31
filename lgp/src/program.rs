@@ -1,8 +1,6 @@
 
 use crate::config::MAX_STEPS;
 use env::{State, pcgrng::PCGRng};
-use rand::Rng;
-use rand::RngExt;
 
 // Alias Instruction
 pub type InstructionSize = u8;
