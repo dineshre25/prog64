@@ -1,8 +1,6 @@
 use eframe::egui;
 use env::{Environment, State, cartpole::CartPole, pcgrng::PCGRng};
-use prog64::{program::Program, trainer::Trainer};
-
-const TOTAL_GENERATIONS: u32 = 40;
+use prog64::{config::NB_GENERATIONS as TOTAL_GENERATIONS, program::Program, trainer::Trainer};
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
@@ -105,6 +103,14 @@ impl TrainGuiApp {
 
         if self.generation >= TOTAL_GENERATIONS {
             self.saved = true;
+            println!(
+                "Best score: {} (u64: {:#018X})",
+                self.best_score,
+                self.best_prog.to_u64()
+            );
+            for (i, line) in self.best_prog.disasm().iter().enumerate() {
+                println!("  {i}: {line}");
+            }
             self.status = match self.trainer.save_to_file("out.json") {
                 Ok(()) => format!("Done ({TOTAL_GENERATIONS} gens). Saved out.json"),
                 Err(e) => format!("Done, but failed to save out.json: {e}"),

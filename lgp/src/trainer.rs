@@ -106,7 +106,7 @@ impl Trainer {
     }
 
     pub fn save_to_file(&self, filename: &str) -> std::io::Result<()> {
-        let programs: Vec<ProgramRecord> = self
+        let mut programs: Vec<ProgramRecord> = self
             .programs_scores
             .iter()
             .map(|(prog, score)| ProgramRecord {
@@ -116,6 +116,7 @@ impl Trainer {
                 score: *score,
             })
             .collect();
+        programs.sort_by(|a, b| b.score.total_cmp(&a.score));
 
         let save = SaveFile {
             n: N,
@@ -334,7 +335,7 @@ mod tests {
         for (i, p) in programs.iter().enumerate() {
             assert_eq!(
                 p["score"].as_f64().unwrap() as f32,
-                i as f32 * 1.5,
+                (N - 1 - i) as f32 * 1.5,
                 "score mismatch at index {i}"
             );
             assert!(p["code_u64"].is_u64() || p["code_u64"].is_number());

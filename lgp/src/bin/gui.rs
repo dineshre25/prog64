@@ -81,10 +81,19 @@ impl CartPoleApp {
             .iter()
             .max_by(|a, b| a.score.total_cmp(&b.score))
         {
+            let prog = Program {
+                inst: best.instructions,
+            };
+            println!(
+                "Loaded best program (score: {}, u64: {:#018X})",
+                best.score,
+                prog.to_u64()
+            );
+            for (i, line) in prog.disasm().iter().enumerate() {
+                println!("  {i}: {line}");
+            }
             (
-                Program {
-                    inst: best.instructions,
-                },
+                prog,
                 best.score,
                 format!("Loaded best program from {path}"),
             )

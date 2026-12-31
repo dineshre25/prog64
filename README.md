@@ -15,6 +15,20 @@ Train the LGP agent and save the final population to `out.json`:
 cargo run
 ```
 
+## GUI Visualizers
+
+Run live training in real time (uses `NB_GENERATIONS` from `lgp/src/config.rs` and saves `out.json` when finished):
+
+```powershell
+cargo run --bin train_gui
+```
+
+Run the saved best program from `out.json` in the visualizer:
+
+```powershell
+cargo run --bin gui
+```
+
 ## Configuration (`lgp/src/config.rs`)
 
 - `NB_GENERATIONS` — number of training generations
